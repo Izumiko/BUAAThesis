@@ -1,15 +1,23 @@
-% !TeX root = ../Template.tex
+% !TeX root = ../main.tex
 % 本LaTeX模板的使用示例
-\chapter{示例}
+\chapter{模板使用说明}
+
+本章给出了撰写论文时可能用到的\LaTeX 基本命令，同学们可以对照./main.tex源码和“输出示例.pdf”文件各部分的对应内容学习模板各命令的作用。
 
 %==============================
 \section{参考文献引用}
+
+\BUAAThesis{} 使用BibTeX处理参考文献，方便使用者管理参考文献条目。
+参考文献的具体内容以纯文本形式保存在根目录下的ref.bib文件中，每条参考文献信息都严格按照BibTeX格式写入文件。
+大部分文献数据库均支持将参考文献导出为BibTeX格式，使用者只需将导出的文献信息顺序写入ref.bib，并在文中按索引引用即可。
+参考文献引用按照参考国标7714和北航学位论文撰写规范执行，如果导出参考文献信息时缺失出版地等项目导致引用内容出现“[出版地不详]”等缺省提示，请使用本模板提供的“GBT7714-2015-NoWarning.bst”格式文件屏蔽提示信息。
+本模板提供了多种引用参考文献命令，通常在正文中使用\verb|\upcite{}|以上标形式引用文献。
 
 %--------------------------------
 \subsection{数字标注}
 \noindent
 \begin{tabular}{l@{\quad$\Rightarrow$\quad}l}
-  \verb|\cite{knuth86a}| & \cite{knuth86a}\\
+  \verb|\cite{knuth86a}| & \cite{knuth86a}\\ 
   \verb|\citet{knuth86a}| & \citet{knuth86a}\\
   \verb|\citet[chap.~2]{knuth86a}| & \citet[chap.~2]{knuth86a}\\[0.5ex]
   \verb|\citep{knuth86a}| & \citep{knuth86a}\\
@@ -38,15 +46,18 @@
   \verb|\upcite{knuth86a,knuth84,tlc2}| & \upcite{knuth86a,knuth84,tlc2}\\
 \end{tabular}
 \par\noindent
-实现源码：\verb|\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}|。
-
 
 %--------------------------------
 \subsection{著者-出版年制标}
+正文中引用参考文献的标注方法可以采用“顺序编码制”，也可以采用“著者-出版年制”。
+撰写学位论文时仅选择一种，并全文保持统一。
+本模板默认的标注形式为顺序编码制，如果要切换成著者-出版年制，需采用命令\verb|\citestyle{authoryear}|切换。
+著者-出版年制标注形式如下：
+
 \citestyle{authoryear}
 \noindent
 \begin{tabular}{l@{\quad$\Rightarrow$\quad}l}
-  \verb|\cite{knuth86a}| & \cite{knuth86a}\\
+  \verb|\cite{db}| & \cite{db}\\
   \verb|\citet{knuth86a}| & \citet{knuth86a}\\
   \verb|\citet[chap.~2]{knuth86a}| & \citet[chap.~2]{knuth86a}\\[0.5ex]
   \verb|\citep{knuth86a}| & \citep{knuth86a}\\
@@ -88,20 +99,22 @@
   \verb|\citeyearpar{tlc2}| & \citeyearpar{tlc2}\\
 \end{tabular}
 
-\section{浮动体}
+\section{算法、表格和插图}
 
-\section{算法环境}
+根据北航学位论文撰写规范要求，本模板重写了部分图表浮动体环境，但使用方法与官方宏包一致，使用者可查看各宏包的官方文档获取详细使用说明。
+需要注意的是图表浮动体与正文之间的距离是弹性的，撰写论文时可以根据内容进行调整。
 
-模板中使用 \texttt{algorithm2e} 宏包实现算法环境。关于该宏包的具体用法请阅读宏包的官方文档。\\
-\centerline{-----------$\downarrow$-----------Space Check-----------$\downarrow$-----------}
+\subsection{算法环境}
 
-\begin{algorithm}[!h]
+本模板使用 \texttt{algorithm2e} 宏包实现算法环境。下面是四种算法环境示例。
+
+\begin{algorithm}[htp]
   %\SetAlgoLined
   %\SetAlgoVlined
   \caption{A How to (plain).}
   \KwData{this text}
   \KwResult{how to write algorithm with \LaTeX2e{} }
-  
+
   initialization\;
   \While{not at end of this document}{
     read current\;
@@ -114,14 +127,12 @@
   }
 \end{algorithm}
 
-\centerline{-----------$\uparrow$-----------Space Check-----------$\uparrow$-----------}
-
 \RestyleAlgo{ruled}
-\begin{algorithm}[!h]
+\begin{algorithm}[htp]
   \caption{A How to (ruled).}
   \KwData{this text}
   \KwResult{how to write algorithm with \LaTeX2e{} }
-  
+
   initialization\;
   \While{not at end of this document}{
     read current\;
@@ -135,11 +146,11 @@
 \end{algorithm}
 
 \RestyleAlgo{boxed}
-\begin{algorithm}[!h]
+\begin{algorithm}[htp]
   \caption{A How to (boxed).}
   \KwData{this text}
   \KwResult{how to write algorithm with \LaTeX2e{} }
-  
+
   initialization\;
   \While{not at end of this document}{
     read current\;
@@ -153,11 +164,11 @@
 \end{algorithm}
 
 \RestyleAlgo{boxruled}
-\begin{algorithm}[!h]
+\begin{algorithm}[htp]
   \caption{A How to (boxruled).}
   \KwData{this text}
   \KwResult{how to write algorithm with \LaTeX2e{} }
-  
+
   initialization\;
   \While{not at end of this document}{
     read current\;
@@ -169,18 +180,17 @@
     }
   }
 \end{algorithm}
-
+\vspace{5em}
 \subsection{三线表}
-推荐使用三线表的方式，如表~\ref{tab:exampletable}。\\
-\centerline{-----------$\downarrow$-----------Space Check-----------$\downarrow$-----------}
+学位论文中的表格推荐使用三线表形式，如表~\ref{tab:exampletable}。
 
 \begin{table}[!h]
   \centering
   \caption{表的标题}
   \label{tab:exampletable}
-  \begin{tabular}{p{4cm}p{4cm}}
+  \begin{tabular}{>{\centering\arraybackslash}p{4cm}>{\centering\arraybackslash}p{4cm}}
     \toprule
-    \multicolumn{1}{c}{\textbf{操作系统}} & \multicolumn{1}{c}{\textbf{TeX 发行版}} \\
+	操作系统 & TeX 发行版 \\
     \midrule
     所有 & TeX Live \\
     macOS & MacTeX \\
@@ -188,45 +198,26 @@
     \bottomrule
   \end{tabular}
 \end{table}
+
+当表题较长时，本模板会自适应换行处理，如表~\ref{tab:example_long_table}。
 
 \begin{table}[!h]
   \centering
-  \caption{让我们看看一个长标题长什么样。还不够长？那我再多写一点。还是不够长？那我再多写一点点。OK，就是长这样的！}
-  \label{tab:exampletable}
-  \begin{tabular}{p{4cm}p{4cm}}
+  \caption{长表题示例\upcite{zhudaoqian}：考虑到实验中使用到的面内磁场的大小，以及得到的磁矩稳定翻转条件，在计算中使$\alpha$固定，其余参数则与实验中相同}
+  \label{tab:example_long_table}
+  \begin{tabular}{c c c c c c c}
     \toprule
-    \multicolumn{1}{c}{\textbf{操作系统}} & \multicolumn{1}{c}{\textbf{TeX 发行版}} \\
-    \midrule
-    所有 & TeX Live \\
-    macOS & MacTeX \\
-    Windows & MikTeX \\
-    \bottomrule
+    \multirow{2}{*}{\textbf{材料体系}} & \multicolumn{6}{c}{\textbf{参数}} \\
+    & $t_F$ & $\mu_0H_{K,eff}$ & $M_s(A\cdot m^(-1))$ & $|\Theta_SH|$ & $\iota$ & $\mu_0H_x$ \\ \midrule
+   W/CoFeB & 1 nm & 0.29T & $9\times 10^5$ & 0.32 & 0.31 & 24mT \\
+   Ta/CoFeB & 1.2 nm & 0.25T & $1\times 10^6$ & 0.03 & 2 & 20mT \\ \bottomrule
   \end{tabular}
 \end{table}
 
-\centerline{-----------$\uparrow$-----------Space Check-----------$\uparrow$-----------}
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-\section{长表格}
+\vspace{-1pt}
+\subsection{长表格}
 
 超过一页的表格要使用专门的 \texttt{longtable} 环境（表~\ref{tab:longtable}）。\\
-\centerline{-----------$\downarrow$-----------Space Check-----------$\downarrow$-----------}
-
 
 \begin{longtable}[h]{ccc}
   % 首页表头
@@ -249,7 +240,7 @@
   % 续页表尾
   \bottomrule
   \endlastfoot
-  
+
   AAAAAAAAAAAA   &   BBBBBBBBBBB   &   CCCCCCCCCCCCCC   \\
   AAAAAAAAAAAA   &   BBBBBBBBBBB   &   CCCCCCCCCCCCCC   \\
   AAAAAAAAAAAA   &   BBBBBBBBBBB   &   CCCCCCCCCCCCCC   \\
@@ -306,35 +297,31 @@
   AAAAAAAAAAAA   &   BBBBBBBBBBB   &   CCCCCCCCCCCCCC   \\
 \end{longtable}
 
-\centerline{-----------$\uparrow$-----------Space Check-----------$\uparrow$-----------}
+\subsection{插图}
 
+本模板支持插入pdf、eps、jpg和png等格式的图片。
 
-\section{插图}
-
-\centerline{-----------$\downarrow$-----------Space Check-----------$\downarrow$-----------}
 \begin{figure}[!h]
   \centering
   \includegraphics[width=.5\textwidth]{pic/logo-buaa}
   \caption{测试图片\\第二行题注}
   \label{fig:logo}
 \end{figure}
-\centerline{-----------$\uparrow$-----------Space Check-----------$\uparrow$-----------}
 
-我们在这儿插入一行字；
+模板使用了subfigure子图宏包，使用者也可自行替换惯用的宏包，一个简单的子图环境如图所示。
 
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
+\begin{figure}[!h]
+\centering
+\subfigure[子图1]{
+\begin{minipage}[b]{0.45\textwidth}
+\includegraphics[width=1\linewidth]{pic/logo-buaa.eps}\vspace{85pt}
+\end{minipage}}
+\subfigure[子图2]{
+\begin{minipage}[b]{0.45\textwidth}
+\includegraphics[width=1\linewidth]{pic/buaa-mark.jpg}
+\end{minipage}}
+\caption{测试图片}
+\end{figure}
 
 \section{数学环境}
 
@@ -342,7 +329,7 @@
 
 模板定义了一些正体（upright）的数学符号：
 \begin{center}
-  \begin{tabular}{rl}
+  \begin{tabular}{>{\centering\arraybackslash}p{4cm}>{\centering \arraybackslash}p{4cm}}
     \toprule
     符号                 & 命令 \\
     \midrule
@@ -367,21 +354,17 @@
 \end{equation}
 
 \subsection{定理、引理和证明}
-
+模板中使用amsmath和amsthm宏包配置了定理、引理和证明等环境。举例如下。
 \begin{definition}
-  If the integral of function $f$ is measurable and non-negative, we define
-  its (extended) \textbf{Lebesgue integral} by
+  如果函数$f$的积分是可测的且非负的，我们通过以下方式定义其（扩展）\textbf{Lebesgue积分}：
   \begin{equation}
   \int f = \sup_g \int g,
   \end{equation}
-  where the supremum is taken over all measurable functions $g$ such that
-  $0 \leq g \leq f$, and where $g$ is bounded and supported on a set of
-  finite measure.
+  其中，上确界是在所有满足 $0 \leq g \leq f$ 的可测函数 $g$ 上取得的，且 $g$ 是有界的，并且其支撑集具有有限测度。
 \end{definition}
 
 \begin{example}
-  Simple examples of functions on $\mathbf{R}^d$ that are integrable
-  (or non-integrable) are given by
+  $\mathbf{R}^d$ 上的可积（或不可积）函数的简单示例如下：
   \begin{equation}
   f_a(x) =
   \begin{cases}
@@ -390,132 +373,84 @@
   \end{cases}
   \end{equation}
   \begin{equation}
-  F_a(x) = \frac{1}{1 + |x|^a}, \qquad \text{all } x \in \mathbf{R}^d.
+  F_a(x) = \frac{1}{1 + |x|^a}, \qquad \text{对所有~} x \in \mathbf{R}^d.
   \end{equation}
-  Then $f_a$ is integrable exactly when $a < d$, while $F_a$ is integrable
-  exactly when $a > d$.
+  那么 $f_a$ 在 $a < d$ 时恰好是可积的，而 $F_a$ 在 $a > d$ 时恰好是可积的。
 \end{example}
 
 \begin{lemma}[Fatou]
-  Suppose $\{f_n\}$ is a sequence of measurable functions with $f_n \geq 0$.
-  If $\lim_{n \to \infty} f_n(x) = f(x)$ for a.e. $x$, then
+  假设 $\{f_n\}$ 是一列满足 $f_n \geq 0$ 的可测函数。如果对几乎处处的 $x$ 都有 $\lim_{n \to \infty} f_n(x) = f(x)$，那么
   \begin{equation}
   \int f \leq \liminf_{n \to \infty} \int f_n.
   \end{equation}
 \end{lemma}
 
 \begin{remark}
-  We do not exclude the cases $\int f = \infty$,
-  or $\liminf_{n \to \infty} f_n = \infty$.
+  我们不排除 $\int f = \infty$ 或 $\liminf_{n \to \infty} f_n = \infty$ 的情况。
 \end{remark}
 
 \begin{corollary}
-  Suppose $f$ is a non-negative measurable function, and $\{f_n\}$ a sequence
-  of non-negative measurable functions with
-  $f_n(x) \leq f(x)$ and $f_n(x) \to f(x)$ for almost every $x$. Then
+  假设 $f$ 是一个非负可测函数，$\{f_n\}$ 是一列非负可测函数，满足对几乎处处的 $x$ 有 $f_n(x) \leq f(x)$ 且 $f_n(x) \to f(x)$。那么
   \begin{equation}
   \lim_{n \to \infty} \int f_n = \int f.
   \end{equation}
 \end{corollary}
 
 \begin{proposition}
-  Suppose $f$ is integrable on $\mathbf{R}^d$. Then for every $\epsilon > 0$:
+  假设 $f$ 在 $\mathbf{R}^d$ 上可积。那么对于每一个 $\epsilon > 0$：
   \begin{enumerate}
     \renewcommand{\theenumi}{\roman{enumi}}
-    \item There exists a set of finite measure $B$ (a ball, for example) such that
+    \item 存在一个有限测度的集合 $B$（例如一个球），使得
     \begin{equation}
     \int_{B^c} |f| < \epsilon.
     \end{equation}
-    \item There is a $\delta > 0$ such that
+    \item 存在一个 $\delta > 0$，使得
     \begin{equation}
-    \int_E |f| < \epsilon \qquad \text{whenever } m(E) < \delta.
+    \int_E |f| < \epsilon \qquad \text{每当~} m(E) < \delta.
     \end{equation}
   \end{enumerate}
 \end{proposition}
 
 \begin{theorem}
-  Suppose $\{f_n\}$ is a sequence of measurable functions such that
-  $f_n(x) \to f(x)$ a.e. $x$, as $n$ tends to infinity.
-  If $|f_n(x)| \leq g(x)$, where $g$ is integrable, then
+  假设 $\{f_n\}$ 是一列可测函数，满足当 $n$ 趋向无穷时，$f_n(x)$ 几乎处处收敛于 $f(x)$。如果 $|f_n(x)| \leq g(x)$，其中 $g$ 是可积函数，那么
   \begin{equation}
-  \int |f_n - f| \to 0 \qquad \text{as } n \to \infty,
+  \int |f_n - f| \to 0 \qquad \text{当~} n \to \infty,
   \end{equation}
-  and consequently
+  因此
   \begin{equation}
-  \int f_n \to \int f \qquad \text{as } n \to \infty.
+  \int f_n \to \int f \qquad \text{当~} n \to \infty.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  Trivial.
+  略。
 \end{proof}
-
-
 
 \subsection{自定义}
 
-\newtheorem*{axiomofchoice}{Axiom of choice}
+\newtheorem*{axiomofchoice}{选择公理}
 \begin{axiomofchoice}
-  Suppose $E$ is a set and ${E_\alpha}$ is a collection of
-  non-empty subsets of $E$. Then there is a function $\alpha
-  \mapsto x_\alpha$ (a ``choice function'') such that
+  假设 $E$ 是一个集合，${E_\alpha}$ 是 $E$ 的一组非空子集。那么存在一个函数 $\alpha \mapsto x_\alpha$（一个“选择函数”），使得
   \begin{equation}
-  x_\alpha \in E_\alpha,\qquad \text{for all }\alpha.
+  x_\alpha \in E_\alpha,\qquad \text{对所有 }\alpha.
   \end{equation}
 \end{axiomofchoice}
 
-\newtheorem{observation}{Observation}[chapter]
+\newtheorem{observation}{定理}[chapter]
 \begin{observation}
-  Suppose a partially ordered set $P$ has the property
-  that every chain has an upper bound in $P$. Then the
-  set $P$ contains at least one maximal element.
+  假设一个偏序集 $P$ 具有这样的性质，即每个链在 $P$ 中都有一个上界。那么集合 $P$ 至少包含一个最大元素。
 \end{observation}
-\begin{proof}[A concise proof]
-  Obvious.
+\begin{proof}[证明]
+  略。
 \end{proof}
 
-\newtheorem{observationvar2}[observation]{Observationvar2}
+\newtheorem{observationvar2}[observation]{定理2}
 \begin{observationvar2}
-  Suppose a partially ordered set $P$ has the property
-  that every chain has an upper bound in $P$. Then the
-  set $P$ contains at least one maximal element.
+  假设一个偏序集 $P$ 满足每个链在 $P$ 中都有一个上界。那么集合 $P$ 至少包含一个最大元素。
 \end{observationvar2}
-\begin{proof}[A concise proof]
-  Obvious.
+\begin{proof}[证明]
+  略。
 \end{proof}
 
-我们在这儿插入一行字；
+\clearpage
 
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；
-
-我们在这儿插入一行字；
-
-我们在这儿再插入一行字；

@@ -163,7 +163,7 @@
 \RequirePackage{ifthen}       % ifthenelse/equal/isundefined等判断比较命令
 \RequirePackage{etoolbox}     % \AtBeginDocument等宏命令
 \RequirePackage{titletoc}     % 目录
-\RequirePackage{remreset}     % 计数器设置
+\RequirePackage{chngcntr}     % 计数器重置关系的管理
 \RequirePackage{geometry}     % 设置页边距
 \RequirePackage{fancyhdr}     % 设置页眉页脚
 \RequirePackage[nodisplayskipstretch]{setspace}     % 设置行间距
@@ -435,8 +435,8 @@ Extension = .ttc
 {\begin{spacing}{1.2} \songti\zihao{5}\renewcommand{\arraystretch}{1.4}\org@longtable[#1]}
 	{\org@endlongtable \end{spacing}}
 
-\@removefromreset{table}{chapter}
-\@removefromreset{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
 \renewcommand{\thefigure}{\arabic{figure}}
 \renewcommand{\thetable}{\arabic{table}}
 \renewcommand{\p@subfigure}{\thefigure}

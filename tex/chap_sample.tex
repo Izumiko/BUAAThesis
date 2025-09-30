@@ -308,19 +308,22 @@
   \label{fig:logo}
 \end{figure}
 
-模板使用了subfigure子图宏包，使用者也可自行替换惯用的宏包，一个简单的子图环境如图所示。
+模板使用了subcaption子图宏包，使用者也可自行替换惯用的宏包，一个简单的子图环境如图所示。
 
-\begin{figure}[!h]
-\centering
-\subfigure[子图1]{
-\begin{minipage}[b]{0.45\textwidth}
-\includegraphics[width=1\linewidth]{pic/logo-buaa.eps}\vspace{85pt}
-\end{minipage}}
-\subfigure[子图2]{
-\begin{minipage}[b]{0.45\textwidth}
-\includegraphics[width=1\linewidth]{pic/buaa-mark.jpg}
-\end{minipage}}
-\caption{测试图片}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.45\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{pic/logo-buaa.eps}\vspace{85pt}
+    \caption{子图1}
+  \end{subfigure}
+  % \hfill
+  \begin{subfigure}[b]{0.45\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{pic/buaa-mark.jpg}
+    \caption{子图2}
+  \end{subfigure}
+  \caption{测试图片}
 \end{figure}
 
 \section{数学环境}

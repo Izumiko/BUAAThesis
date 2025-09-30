@@ -169,7 +169,7 @@
 \RequirePackage[nodisplayskipstretch]{setspace}     % 设置行间距
 \RequirePackage{float}        % 图片
 \RequirePackage{graphicx}     % 图片
-\RequirePackage{subfigure}    % 图片
+\RequirePackage{subcaption}   % 图片
 \RequirePackage{epstopdf}     % 图片
 \RequirePackage{array}        % 列举
 \RequirePackage{enumitem}     % 列举
@@ -439,12 +439,14 @@ Extension = .ttc
 \counterwithout{figure}{chapter}
 \renewcommand{\thefigure}{\arabic{figure}}
 \renewcommand{\thetable}{\arabic{table}}
-\renewcommand{\p@subfigure}{\thefigure}
 
 \DeclareCaptionFormat{tabfigformat}{\bf\songti\zihao{5}{#1\hspace{10pt}#3}}
+\DeclareCaptionFormat{subfigformat}{\songti\zihao{-5}{#1\hspace{3pt}#3}}
 \captionsetup[figure]{
 	position=bottom, margin=0mm, format=tabfigformat,
 	aboveskip=6pt, belowskip=-15pt, justification=centerlast}
+\captionsetup[subfigure]{
+	format=subfigformat, belowskip=2pt}
 \captionsetup[table]{
 	position=top, margin=0mm, format=tabfigformat,
 	aboveskip=6pt, belowskip=0pt, justification=centerlast}
